@@ -7,6 +7,6 @@ RUN mvn -f /usr/src/app/pom.xml clean package
 
 FROM eclipse-temurin:21-jre-alpine
 
-COPY --from=builder /usr/src/app/target/my-app-1.0.0.jar /usr/app/my-app.jar
+COPY --from=builder /usr/src/app/target/my-app-*.jar /usr/app/my-app.jar
 
-ENTRYPOINT ["java", "/usr/app/my-app.jar"]
+ENTRYPOINT ["java", "-jar", "/usr/app/my-app.jar"]
